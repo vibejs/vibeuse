@@ -2,6 +2,8 @@
 
 **Essential composables for vibe.js.**
 
+> **Experimental.** For now this library only gets security fixes, fixes for data loss, and support for new vibe.js versions.
+
 `@usevibejs/use` provides 45 native, typed composables for [vibe.js](https://vibejs.org): local reactivity, browser APIs, storage, elements, sensors and scheduling. One ESM package, no runtime dependencies, and automatic effect-scope cleanup.
 
 ## Install
