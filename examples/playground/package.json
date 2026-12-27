@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@usevibejs/ui": "0.1.0",
+    "@usevibejs/ui": "0.2.0",
     "@usevibejs/use": "workspace:*"
   },
   "devDependencies": {
-    "@usevibejs/language-tools": "0.1.0",
+    "@usevibejs/language-tools": "0.2.0",
     "typescript": "7.1.0-dev.20261015.1"
   }
 }

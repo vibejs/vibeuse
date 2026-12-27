@@ -25,7 +25,7 @@ try {
       type: 'module',
       dependencies: {
         '@usevibejs/use': `file:../${tar}`,
-        '@usevibejs/ui': '0.1.0',
+        '@usevibejs/ui': '0.2.0',
         typescript: '7.0.2',
       },
     }),
@@ -55,7 +55,7 @@ try {
   const manifest = JSON.parse(
     readFileSync(join(consumer, 'node_modules/@usevibejs/use/package.json'), 'utf8'),
   );
-  assert.equal(manifest.peerDependencies['@usevibejs/ui'], '^0.1.0');
+  assert.equal(manifest.peerDependencies['@usevibejs/ui'], '^0.2.0');
   assert.equal(manifest.sideEffects, false);
   assert(!manifest.dependencies);
   for (const [name, range] of Object.entries(manifest.devDependencies ?? {}))

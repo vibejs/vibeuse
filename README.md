@@ -9,10 +9,10 @@
 ## Install
 
 ```sh
-pnpm add @usevibejs/use @usevibejs/ui@^0.1.0
+pnpm add @usevibejs/use @usevibejs/ui@^0.2.0
 ```
 
-The supported framework peer range is `@usevibejs/ui ^0.1.0`. VibeUse versions independently.
+The supported framework peer range is `@usevibejs/ui ^0.2.0`. VibeUse versions independently.
 
 ## Quick start
 
@@ -98,7 +98,7 @@ To verify against a neighboring **built** vibe.js checkout without changing pack
 VIBEUSE_UI_SOURCE=../vibejs/packages/ui/dist/index.js pnpm test
 ```
 
-Normal development resolves the published `@usevibejs/ui@0.1.0`. The local override affects only Vitest's public-entry resolution; it never ships. No neighboring repository is modified.
+Normal development resolves the published `@usevibejs/ui@0.2.0`. The local override affects only Vitest's public-entry resolution; it never ships. No neighboring repository is modified.
 
 `pnpm docs:generate` rebuilds public declarations, reference signatures and typed example fixtures. `pnpm typecheck` checks for sample drift and compiles guide `.vibe` snippets. `pnpm test:package` resolves a separate consumer lockfile and prefetches its exact dependencies using an explicitly selected pnpm store, installs the packed artifact in frozen offline mode, verifies all exports, checks strict NodeNext consumer types and measures actual production tree shaking with the peer external. Resolution and prefetch need registry access; the subsequent installation is offline. The consumer has its own manifest, lockfile and node_modules outside the workspace. `pnpm bench` records repeatable workloads with their environment. Reports and screenshots are written under `artifacts/`; coverage is under `coverage/`.
 

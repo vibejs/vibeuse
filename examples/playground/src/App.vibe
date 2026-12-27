@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from '@usevibejs/ui';
+import { computed, ref, trustHtml } from '@usevibejs/ui';
 import { useClipboard, useDark, useEventListener } from '@usevibejs/use';
 import { marked } from 'marked';
 import { categories, functions } from '../../../docs/catalog.ts';
@@ -20,7 +20,7 @@ const selected = computed(() => functions.find(fn => page.value === `functions/$
 const matching = computed(() => functions.filter(fn => (category.value === 'All' || fn.category === category.value) && `${fn.name} ${fn.description}`.toLowerCase().includes(search.value.toLowerCase())));
 const html = computed(() => {
   const raw = rawPages[`../../../docs/${page.value}.md`];
-  return marked.parse(raw ?? '# Page not found\n\nChoose a guide or function from the navigation.', { async: false });
+  return trustHtml(marked.parse(raw ?? '# Page not found\n\nChoose a guide or function from the navigation.', { async: false }));
 });
 const guides = [
   { title: 'Getting started', pages: ['introduction', 'installation', 'quick-start', 'why-vibeuse', 'framework-compatibility'] },
