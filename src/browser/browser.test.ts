@@ -100,7 +100,10 @@ it('applies darkness only to explicit targets, restores classes and persists exp
   expect(b.classList.contains('night')).toBe(false);
   localStorage.setItem('invalid-theme', '"wrong"');
   const invalid = useDark({ storageKey: 'invalid-theme' });
-  expect(invalid.error?.value).toBeInstanceOf(Error);
+  expect(invalid.preference.value).toBe('auto');
+  invalid.set('dark');
+  expect(localStorage.getItem('invalid-theme')).toBe('"dark"');
+  expect(invalid.error?.value).toBeUndefined();
   invalid.stop();
 });
 it('changes and restores document title and favicon nodes', () => {

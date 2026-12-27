@@ -216,7 +216,7 @@ export const functions: FunctionDoc[] = [
       `const preferences = ${name}('preferences', { compact: false });\npreferences.data.value = { compact: true };`,
       'Options: storage, window, serializer { read(string): T, write(T): string }, flush (sync by default, pre, post or manual), writeDefaults (false), listenToStorageChanges (true), onError.',
       'Writable data; readonly error; isSupported; read(), write(), remove(), reset(), stop().',
-      'Object persistence is replacement-based. For nested mutations call write() explicitly. JSON is the default serializer; use a validating custom serializer for untrusted or complex values. Undefined removes the key; null is JSON null. remove() restores the in-memory default without writing it. Defaults are never written on initialization unless requested. Cross-tab events do not notify other same-tab instances. Storage is not suitable for secrets.',
+      'Object persistence is replacement-based. For nested mutations call write() explicitly. JSON is the default serializer; use a validating custom serializer for untrusted or complex values. Undefined removes the key; null is JSON null. remove() restores the in-memory default without writing it. Defaults are never written on initialization unless requested. A stored value that cannot be read is kept, and nothing is saved until reset() or remove() replaces it. Cross-tab events do not notify other same-tab instances. Storage is not suitable for secrets.',
     ),
   ),
   doc(

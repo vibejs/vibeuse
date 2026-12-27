@@ -19,21 +19,21 @@ export interface DarkOptions {
 export function useDark(options: DarkOptions = {}) {
   return resource((cleanup) => {
     const system = usePreferredDark({ window: options.window });
+    const initial = options.initialValue ?? 'auto';
     const saved = options.storageKey
-      ? useLocalStorage<ColorPreference>(options.storageKey, options.initialValue ?? 'auto', {
+      ? useLocalStorage<ColorPreference>(options.storageKey, initial, {
           storage: options.storage,
           window: options.window,
           serializer: {
-            read: (raw) => {
-              const value: unknown = JSON.parse(raw);
-              if (value === 'auto' || value === 'light' || value === 'dark') return value;
-              throw new TypeError('Invalid color preference.');
-            },
+            // An invalid preference counts as none, so that the next choice replaces it.
+            read: (raw) =>
+              (['auto', 'light', 'dark'] as const).find((value) => JSON.stringify(value) === raw) ??
+              initial,
             write: JSON.stringify,
           },
         })
       : undefined;
-    const preference = saved?.data ?? shallowRef<ColorPreference>(options.initialValue ?? 'auto');
+    const preference = saved?.data ?? shallowRef<ColorPreference>(initial);
     const isDark = computed(() =>
       preference.value === 'auto' ? system.matches.value : preference.value === 'dark',
     );

@@ -25,12 +25,13 @@ function createStorage<T>(
   options: StorageOptions<T>,
   area: 'localStorage' | 'sessionStorage',
 ) {
-  return resource((_cleanup, alive) => {
+  return resource((cleanup, alive) => {
     const win = options.window ?? defaultWindow();
     const error = shallowRef<unknown>();
     const fail = (cause: unknown) => {
       error.value = cause;
-      options.onError?.(cause);
+      if (options.onError) options.onError(cause);
+      else console.error('VibeUse storage failed:', cause);
     };
     let storage: Storage | undefined = options.storage;
     if (!storage) {
@@ -61,20 +62,34 @@ function createStorage<T>(
     };
     // Last observed state avoids echoing queued writes after a storage event or key switch.
     let observed = data.value;
-    const write = () => {
-      if (!alive() || !storage) return;
+    // Set while the stored value is one that could not be read: a write would destroy it.
+    let unreadable: { cause: unknown } | undefined;
+    const failRead = (cause: unknown) => {
+      unreadable = { cause };
+      fail(cause);
+    };
+    const save = (previousKey?: string) => {
+      if (!storage) return;
+      observed = data.value;
       try {
-        const name = toValue(key);
+        const name = previousKey ?? toValue(key);
+        if (unreadable)
+          throw new Error(
+            `VibeUse did not save "${name}": its stored value could not be read. Call reset() or remove() to replace it.`,
+            unreadable,
+          );
         const raw = data.value === undefined ? null : serializer.write(data.value);
         if (storage.getItem(name) !== raw) {
           if (raw === null) storage.removeItem(name);
           else storage.setItem(name, raw);
         }
-        observed = data.value;
         error.value = undefined;
       } catch (cause) {
         fail(cause);
       }
+    };
+    const write = () => {
+      if (alive()) save();
     };
     const read = () => {
       if (!alive() || !storage) return;
@@ -82,24 +97,26 @@ function createStorage<T>(
         const raw = storage.getItem(toValue(key));
         assign(raw === null ? defaults : serializer.read(raw));
         observed = data.value;
+        unreadable = undefined;
         error.value = undefined;
         if (raw === null && options.writeDefaults) write();
       } catch (cause) {
-        fail(cause);
+        failRead(cause);
       }
     };
     read();
-    if (options.flush !== 'manual')
-      watch(
-        data,
-        () => {
-          if (!syncing && !Object.is(data.value, observed)) write();
-        },
-        { flush: options.flush ?? 'sync' },
-      );
+    const saveChange = (previousKey?: string) => {
+      if (!syncing && !Object.is(data.value, observed)) save(previousKey);
+    };
+    if (options.flush !== 'manual') {
+      watch(data, () => saveChange(), { flush: options.flush ?? 'sync' });
+      // A stopped watcher does not run again, so a change that it had queued is saved here.
+      cleanup(saveChange);
+    }
     watch(
       () => toValue(key),
-      () => {
+      (_key, previousKey) => {
+        if (options.flush !== 'manual') saveChange(previousKey);
         assign(defaults);
         observed = data.value;
         read();
@@ -114,9 +131,10 @@ function createStorage<T>(
         try {
           assign(event.newValue === null ? defaults : serializer.read(event.newValue));
           observed = data.value;
+          unreadable = undefined;
           error.value = undefined;
         } catch (cause) {
-          fail(cause);
+          failRead(cause);
         }
       });
     const remove = () => {
@@ -125,6 +143,7 @@ function createStorage<T>(
         storage?.removeItem(toValue(key));
         assign(defaults);
         observed = data.value;
+        unreadable = undefined;
         error.value = undefined;
       } catch (cause) {
         fail(cause);
@@ -140,6 +159,7 @@ function createStorage<T>(
       reset: () => {
         if (alive()) {
           assign(defaults);
+          unreadable = undefined;
           write();
         }
       },
