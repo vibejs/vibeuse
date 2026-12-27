@@ -52,6 +52,7 @@ it('handles null, undefined, primitives, defaults, manual writes and typed seria
   date.stop();
 });
 it('does not clobber corrupted or unreadable values, reports serialization and quota failures', () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
   localStorage.setItem('broken', '{');
   const onError = vi.fn();
   const broken = useStorage('broken', 10, { onError });
@@ -89,6 +90,106 @@ it('does not clobber corrupted or unreadable values, reports serialization and q
   s.stop();
   expect(onError).toHaveBeenCalled();
 });
+it('keeps a stored value that it could not read until reset() or remove()', () => {
+  localStorage.setItem('draft', '{');
+  const onError = vi.fn();
+  const s = useStorage('draft', { n: 1 }, { onError });
+  const [[unreadable]] = onError.mock.calls;
+  s.data.value = { n: 2 };
+  s.write();
+  expect(localStorage.getItem('draft')).toBe('{');
+  expect(s.data.value).toEqual({ n: 2 });
+  expect(onError).toHaveBeenCalledTimes(3);
+  expect(s.error.value).toEqual(
+    new Error(
+      'VibeUse did not save "draft": its stored value could not be read. Call reset() or remove() to replace it.',
+    ),
+  );
+  expect((s.error.value as Error).cause).toBe(unreadable);
+  s.reset();
+  expect(localStorage.getItem('draft')).toBe('{"n":1}');
+  expect(s.error.value).toBeUndefined();
+  s.data.value = { n: 3 };
+  expect(localStorage.getItem('draft')).toBe('{"n":3}');
+
+  localStorage.setItem('draft', '{');
+  s.read();
+  s.remove();
+  expect(localStorage.getItem('draft')).toBeNull();
+  s.data.value = { n: 4 };
+  expect(localStorage.getItem('draft')).toBe('{"n":4}');
+  s.stop();
+});
+it('keeps a value of another tab that it could not read, and saves again after a readable one', () => {
+  const key = ref('shared');
+  const s = useStorage(key, 0, { onError: () => {} });
+  const receive = (newValue: string) => {
+    localStorage.setItem('shared', newValue);
+    window.dispatchEvent(
+      new StorageEvent('storage', { key: 'shared', newValue, storageArea: localStorage }),
+    );
+  };
+  receive('new format');
+  s.data.value = 1;
+  expect(localStorage.getItem('shared')).toBe('new format');
+  receive('2');
+  s.data.value = 3;
+  expect(localStorage.getItem('shared')).toBe('3');
+  receive('new format');
+  key.value = 'other';
+  s.data.value = 4;
+  expect(localStorage.getItem('shared')).toBe('new format');
+  expect(localStorage.getItem('other')).toBe('4');
+  s.stop();
+});
+it('logs a failure that no onError handles', () => {
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  localStorage.setItem('silent', '{');
+  const s = useStorage('silent', 1);
+  expect(log).toHaveBeenLastCalledWith('VibeUse storage failed:', expect.any(SyntaxError));
+  s.data.value = 2;
+  expect(log).toHaveBeenCalledTimes(2);
+  expect(log).toHaveBeenLastCalledWith('VibeUse storage failed:', s.error.value);
+  s.stop();
+});
+it.each(['pre', 'post'] as const)(
+  'saves a change that is still queued with flush "%s" when the scope stops or the key changes',
+  async (flush) => {
+    const key = ref('first');
+    const scope = effectScope();
+    const s = scope.run(() => useStorage(key, 0, { flush }))!;
+    s.data.value = 1;
+    expect(localStorage.getItem('first')).toBeNull();
+    key.value = 'second';
+    expect(localStorage.getItem('first')).toBe('1');
+    expect(s.data.value).toBe(0);
+    s.data.value = 2;
+    scope.stop();
+    expect(localStorage.getItem('second')).toBe('2');
+    await nextTick();
+    expect(localStorage.getItem('first')).toBe('1');
+  },
+);
+it('writes nothing on stop that was saved, removed, received or left to write()', () => {
+  const set = vi.spyOn(Storage.prototype, 'setItem');
+  const key = ref('manual');
+  const manual = useStorage(key, 0, { flush: 'manual' });
+  manual.data.value = 1;
+  key.value = 'other';
+  manual.data.value = 1;
+  manual.stop();
+  const removed = useStorage('removed', 0, { flush: 'post' });
+  removed.data.value = 1;
+  removed.remove();
+  removed.stop();
+  const received = useStorage('received', 0, { flush: 'post' });
+  received.data.value = 1;
+  window.dispatchEvent(
+    new StorageEvent('storage', { key: 'received', newValue: '2', storageArea: localStorage }),
+  );
+  received.stop();
+  expect(set).not.toHaveBeenCalled();
+});
 it('synchronizes cross-tab events, changes keys, and prevents queued write echoes', async () => {
   const key = ref('a');
   const s = useStorage(key, 0, { flush: 'post' });
@@ -104,6 +205,7 @@ it('synchronizes cross-tab events, changes keys, and prevents queued write echoe
   expect(s.data.value).toBe(3);
   event(null, null);
   expect(s.data.value).toBe(0);
+  vi.spyOn(console, 'error').mockImplementationOnce(() => {});
   event('a', 'bad');
   expect(s.error.value).toBeInstanceOf(Error);
   localStorage.setItem('b', '7');
@@ -132,6 +234,7 @@ it('isolates applications and releases scoped subscriptions', () => {
   expect(localStorage.getItem('one')).toBe('"aa"');
 });
 it('handles unavailable storage access and session storage denial', () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
   const denied = Object.defineProperty(new EventTarget(), 'localStorage', {
     get(): Storage {
       throw new Error('denied');
@@ -140,6 +243,8 @@ it('handles unavailable storage access and session storage denial', () => {
   const s = useStorage('denied', 1, { window: denied });
   expect(s.isSupported).toBe(false);
   expect(s.error.value).toBeInstanceOf(Error);
+  s.data.value = 2;
+  expect(s.data.value).toBe(2);
   s.stop();
   const session = useSessionStorage('denied', 1, {
     window: Object.defineProperty(new EventTarget(), 'sessionStorage', {
