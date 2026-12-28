@@ -2,8 +2,6 @@
 
 Respond to an outside click with pointer-origin and focus awareness.
 
-[Open the interactive .vibe example](#/functions/useClickOutside)
-
 ## Usage
 
 ```ts

@@ -2,8 +2,6 @@
 
 Follow screen density and browser zoom changes.
 
-[Open the interactive .vibe example](#/functions/useDevicePixelRatio)
-
 ## Usage
 
 ```ts

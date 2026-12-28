@@ -2,8 +2,6 @@
 
 Observe an element without polling its layout.
 
-[Open the interactive .vibe example](#/functions/useResizeObserver)
-
 ## Usage
 
 ```ts

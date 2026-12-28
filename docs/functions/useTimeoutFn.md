@@ -2,8 +2,6 @@
 
 Schedule a cancelable one-shot callback.
 
-[Open the interactive .vibe example](#/functions/useTimeoutFn)
-
 ## Usage
 
 ```ts

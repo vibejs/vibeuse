@@ -2,8 +2,6 @@
 
 Track mouse coordinates from a configurable event target.
 
-[Open the interactive .vibe example](#/functions/useMouse)
-
 ## Usage
 
 ```ts

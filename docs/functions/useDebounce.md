@@ -2,8 +2,6 @@
 
 Delay a reactive value until changes settle.
 
-[Open the interactive .vibe example](#/functions/useDebounce)
-
 ## Usage
 
 ```ts

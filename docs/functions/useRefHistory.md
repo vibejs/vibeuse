@@ -2,8 +2,6 @@
 
 Record bounded snapshots with undo and redo.
 
-[Open the interactive .vibe example](#/functions/useRefHistory)
-
 ## Usage
 
 ```ts

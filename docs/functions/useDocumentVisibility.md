@@ -2,8 +2,6 @@
 
 Read whether the document is currently visible.
 
-[Open the interactive .vibe example](#/functions/useDocumentVisibility)
-
 ## Usage
 
 ```ts

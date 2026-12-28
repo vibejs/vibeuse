@@ -2,8 +2,6 @@
 
 Run one interval with reactive delay and explicit controls.
 
-[Open the interactive .vibe example](#/functions/useIntervalFn)
-
 ## Usage
 
 ```ts

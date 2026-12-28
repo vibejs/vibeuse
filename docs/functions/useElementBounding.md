@@ -2,8 +2,6 @@
 
 Measure an element border box relative to the viewport.
 
-[Open the interactive .vibe example](#/functions/useElementBounding)
-
 ## Usage
 
 ```ts

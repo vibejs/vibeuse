@@ -2,8 +2,6 @@
 
 Cycle through a reactive list with wrapped indices.
 
-[Open the interactive .vibe example](#/functions/useCycle)
-
 ## Usage
 
 ```ts

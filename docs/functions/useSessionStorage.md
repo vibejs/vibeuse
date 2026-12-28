@@ -2,8 +2,6 @@
 
 Persist local reactive state for this browser session.
 
-[Open the interactive .vibe example](#/functions/useSessionStorage)
-
 ## Usage
 
 ```ts

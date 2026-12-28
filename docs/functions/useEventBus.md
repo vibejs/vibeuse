@@ -2,8 +2,6 @@
 
 Create an isolated typed event bus for explicit sharing.
 
-[Open the interactive .vibe example](#/functions/useEventBus)
-
 ## Usage
 
 ```ts

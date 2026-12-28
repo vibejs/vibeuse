@@ -2,8 +2,6 @@
 
 Load more content when a scroll edge is within a distance.
 
-[Open the interactive .vibe example](#/functions/useInfiniteScroll)
-
 ## Usage
 
 ```ts

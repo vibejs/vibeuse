@@ -2,8 +2,6 @@
 
 Read the operating system dark color preference.
 
-[Open the interactive .vibe example](#/functions/usePreferredDark)
-
 ## Usage
 
 ```ts

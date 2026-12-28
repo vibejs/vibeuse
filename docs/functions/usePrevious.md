@@ -2,8 +2,6 @@
 
 Remember the previous observed reactive value.
 
-[Open the interactive .vibe example](#/functions/usePrevious)
-
 ## Usage
 
 ```ts

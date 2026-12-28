@@ -2,8 +2,6 @@
 
 Apply a reactive browser tab title.
 
-[Open the interactive .vibe example](#/functions/useTitle)
-
 ## Usage
 
 ```ts

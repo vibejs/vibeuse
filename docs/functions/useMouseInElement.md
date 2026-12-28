@@ -2,8 +2,6 @@
 
 Derive element-relative mouse position from viewport coordinates.
 
-[Open the interactive .vibe example](#/functions/useMouseInElement)
-
 ## Usage
 
 ```ts

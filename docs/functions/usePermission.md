@@ -2,8 +2,6 @@
 
 Query and observe permission state without requesting access.
 
-[Open the interactive .vibe example](#/functions/usePermission)
-
 ## Usage
 
 ```ts
