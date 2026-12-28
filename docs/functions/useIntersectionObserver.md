@@ -2,8 +2,6 @@
 
 Observe visibility intersections using the native observer.
 
-[Open the interactive .vibe example](#/functions/useIntersectionObserver)
-
 ## Usage
 
 ```ts

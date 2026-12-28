@@ -2,8 +2,6 @@
 
 Write text with honest asynchronous success and error state.
 
-[Open the interactive .vibe example](#/functions/useClipboard)
-
 ## Usage
 
 ```ts

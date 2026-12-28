@@ -2,8 +2,6 @@
 
 Observe an element content box with ResizeObserver.
 
-[Open the interactive .vibe example](#/functions/useElementSize)
-
 ## Usage
 
 ```ts

@@ -2,8 +2,6 @@
 
 Evaluate a safe reactive capability check.
 
-[Open the interactive .vibe example](#/functions/useSupported)
-
 ## Usage
 
 ```ts

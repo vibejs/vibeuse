@@ -2,8 +2,6 @@
 
 Limit how frequently a reactive value propagates.
 
-[Open the interactive .vibe example](#/functions/useThrottle)
-
 ## Usage
 
 ```ts

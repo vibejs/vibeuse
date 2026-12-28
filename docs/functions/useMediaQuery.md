@@ -2,8 +2,6 @@
 
 React to a native media query and query replacement.
 
-[Open the interactive .vibe example](#/functions/useMediaQuery)
-
 ## Usage
 
 ```ts

@@ -2,8 +2,6 @@
 
 Track a key or physical key code with focus-aware release.
 
-[Open the interactive .vibe example](#/functions/useKeyPressed)
-
 ## Usage
 
 ```ts

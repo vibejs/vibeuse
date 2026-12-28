@@ -2,8 +2,6 @@
 
 Schedule native idle work with explicit capability reporting.
 
-[Open the interactive .vibe example](#/functions/useIdleCallback)
-
 ## Usage
 
 ```ts

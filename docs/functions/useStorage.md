@@ -2,8 +2,6 @@
 
 Persist reactive values with typed serialization and safe synchronization.
 
-[Open the interactive .vibe example](#/functions/useStorage)
-
 ## Usage
 
 ```ts

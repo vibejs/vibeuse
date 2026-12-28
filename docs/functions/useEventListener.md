@@ -2,8 +2,6 @@
 
 Bind typed native events and follow a reactive target.
 
-[Open the interactive .vibe example](#/functions/useEventListener)
-
 ## Usage
 
 ```ts

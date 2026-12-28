@@ -2,8 +2,6 @@
 
 Apply a reactive favicon URL and restore prior document state.
 
-[Open the interactive .vibe example](#/functions/useFavicon)
-
 ## Usage
 
 ```ts

@@ -2,8 +2,6 @@
 
 Schedule native animation frames with timestamps and deltas.
 
-[Open the interactive .vibe example](#/functions/useRafFn)
-
 ## Usage
 
 ```ts

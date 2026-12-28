@@ -2,8 +2,6 @@
 
 Limit callback calls while retaining the latest arguments.
 
-[Open the interactive .vibe example](#/functions/useThrottleFn)
-
 ## Usage
 
 ```ts

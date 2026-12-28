@@ -2,8 +2,6 @@
 
 Observe DOM changes and follow a replaceable node.
 
-[Open the interactive .vibe example](#/functions/useMutationObserver)
-
 ## Usage
 
 ```ts

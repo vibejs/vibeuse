@@ -2,8 +2,6 @@
 
 Observe the layout viewport in CSS pixels.
 
-[Open the interactive .vibe example](#/functions/useWindowSize)
-
 ## Usage
 
 ```ts

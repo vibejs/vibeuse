@@ -2,8 +2,6 @@
 
 Track two scroll axes, boundaries and programmatic scrolls.
 
-[Open the interactive .vibe example](#/functions/useScroll)
-
 ## Usage
 
 ```ts

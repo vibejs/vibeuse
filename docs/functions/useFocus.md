@@ -2,8 +2,6 @@
 
 Track focus and control a nullable focusable element.
 
-[Open the interactive .vibe example](#/functions/useFocus)
-
 ## Usage
 
 ```ts

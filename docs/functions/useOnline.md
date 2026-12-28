@@ -2,8 +2,6 @@
 
 Follow browser online and offline notifications.
 
-[Open the interactive .vibe example](#/functions/useOnline)
-
 ## Usage
 
 ```ts

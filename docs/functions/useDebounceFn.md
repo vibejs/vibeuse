@@ -2,8 +2,6 @@
 
 Debounce a typed callback with explicit scheduling controls.
 
-[Open the interactive .vibe example](#/functions/useDebounceFn)
-
 ## Usage
 
 ```ts

@@ -2,8 +2,6 @@
 
 Combine system preference, an explicit choice and opt-in persistence.
 
-[Open the interactive .vibe example](#/functions/useDark)
-
 ## Usage
 
 ```ts

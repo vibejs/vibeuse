@@ -2,8 +2,6 @@
 
 Control boolean state through small explicit actions.
 
-[Open the interactive .vibe example](#/functions/useToggle)
-
 ## Usage
 
 ```ts

@@ -2,8 +2,6 @@
 
 Track a keyboard modifier without leaving it stuck on blur.
 
-[Open the interactive .vibe example](#/functions/useKeyModifier)
-
 ## Usage
 
 ```ts

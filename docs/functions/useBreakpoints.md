@@ -2,8 +2,6 @@
 
 Track named min-width breakpoints from the viewport.
 
-[Open the interactive .vibe example](#/functions/useBreakpoints)
-
 ## Usage
 
 ```ts

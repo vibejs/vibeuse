@@ -2,8 +2,6 @@
 
 Control a numeric counter with optional bounds.
 
-[Open the interactive .vibe example](#/functions/useCounter)
-
 ## Usage
 
 ```ts

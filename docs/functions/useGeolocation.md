@@ -2,8 +2,6 @@
 
 Watch the browser geolocation API when it exists.
 
-[Open the interactive .vibe example](#/functions/useGeolocation)
-
 ## Usage
 
 ```ts
